@@ -1,56 +1,44 @@
 <template>
   <ion-page>
-    <ion-header :translucent="true">
-      <ion-toolbar>
-        <ion-title>Blank</ion-title>
-      </ion-toolbar>
-    </ion-header>
+    <ion-content class="ion-padding">
 
-    <ion-content :fullscreen="true">
-      <ion-header collapse="condense">
-        <ion-toolbar>
-          <ion-title size="large">Blank</ion-title>
-        </ion-toolbar>
-      </ion-header>
+      <h2>Bienvenido</h2>
 
-      <div id="container">
-        <strong>Ready to create an app?</strong>
-        <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-      </div>
+      <p v-if="user">Usuario: {{ user.email }}</p>
+
+      <ion-button @click="logout">
+        Cerrar sesión
+      </ion-button>
+
     </ion-content>
   </ion-page>
 </template>
 
 <script setup lang="ts">
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue';
+import {
+  IonPage,
+  IonContent,
+  IonButton
+} from '@ionic/vue';
+
+import { ref, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
+import { getUser } from '@/services/auth';
+
+const user = ref<any>(null);
+const router = useRouter();
+
+onMounted(async () => {
+  try {
+    const res = await getUser();
+    user.value = res.data;
+  } catch (error) {
+    router.push('/login');
+  }
+});
+
+const logout = () => {
+  localStorage.removeItem('token');
+  router.push('/login');
+};
 </script>
-
-<style scoped>
-#container {
-  text-align: center;
-  
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-  
-  color: #8c8c8c;
-  
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
-}
-</style>
