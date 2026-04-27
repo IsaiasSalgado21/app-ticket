@@ -4,7 +4,7 @@
 
       <h2>Login</h2>
 
-      <ion-input v-model="email" placeholder="Email"></ion-input>
+      <ion-input v-model="email" type="email" placeholder="Email"></ion-input>
       <ion-input v-model="password" type="password" placeholder="Password"></ion-input>
 
       <ion-button expand="full" @click="handleLogin">
@@ -38,12 +38,9 @@ const router = useRouter();
 
 const handleLogin = async () => {
   try {
-    const response = await login({
-      email: email.value,
-      password: password.value
-    });
+    const res = await login(email.value, password.value);
 
-    const token = response.data.token;
+    const token = res.token;
 
     localStorage.setItem('token', token);
 

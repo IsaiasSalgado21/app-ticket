@@ -1,21 +1,23 @@
-import axios from 'axios';
+import api from "./api";
 
-const API_URL = 'http://127.0.0.1:8000/api';
-
+// REGISTER
 export const register = async (data: any) => {
-  return axios.post(`${API_URL}/register`, data);
+  const response = await api.post("/register", data);
+  return response.data;
 };
 
-export const login = async (data: any) => {
-  return axios.post(`${API_URL}/login`, data);
-};
-
-export const getUser = async () => {
-  const token = localStorage.getItem('token');
-
-  return axios.get(`${API_URL}/user`, {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
+// LOGIN
+export const login = async (email: string, password: string) => {
+  const response = await api.post("/login", {
+    email,
+    password
   });
+
+  return response.data;
+};
+
+// GET USER (protegido)
+export const getUser = async () => {
+  const response = await api.get("/user");
+  return response.data;
 };
