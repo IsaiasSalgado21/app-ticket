@@ -20,12 +20,16 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import('@/views/HomePage.vue'), 
       },
       {
-        path: 'radio',
+        path: 'calendar',
         component: () => import('@/views/RadioPage.vue'), 
       },
       {
-        path: 'library',
+        path: 'agenda',
         component: () => import('@/views/LibraryPage.vue'), 
+      },
+      {
+        path: 'ticket',
+        component: () => import('@/views/TicketPage.vue'),
       },
       {
         path: 'search',
